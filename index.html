@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>키클롭스의 대장간 — Tool CCL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🔥 키클롭스의 대장간</h1>
+      <div class="header-info">
+        <span id="era-info">🏠 시대 1: 동네 가게</span>
+        <span id="level-info">Lv.1</span>
+        <span id="gold-info">💰 0 G</span>
+        <span id="fame-info">⭐ 명성 0</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- 재료 보관함 -->
+      <section class="section resources-section">
+        <h2>📦 재료 보관함 <small>(클릭하여 수집)</small></h2>
+        <div id="resource-grid" class="resource-grid"></div>
+      </section>
+
+      <!-- 현재 의뢰 + 단조 -->
+      <section class="section forge-section">
+        <h2>🔨 대장간</h2>
+        <div id="active-order" class="active-order"></div>
+        <div id="forge-progress" class="forge-progress hidden">
+          <div class="forge-label">⚒️ 단조 중...</div>
+          <div class="progress-bar-wrap">
+            <div id="forge-bar" class="progress-bar"></div>
+          </div>
+          <div id="forge-percent" class="forge-percent">0%</div>
+        </div>
+        <div id="forge-result" class="forge-result hidden"></div>
+      </section>
+
+      <!-- 의뢰 게시판 -->
+      <section class="section board-section">
+        <h2>🏪 의뢰 게시판</h2>
+        <div id="order-board" class="order-board"></div>
+        <button id="btn-refresh-board" class="btn btn-secondary">🔄 새 의뢰 확인</button>
+      </section>
+
+      <!-- 대장간 업그레이드 -->
+      <section class="section upgrade-section">
+        <h2>🔧 대장간 업그레이드</h2>
+        <div id="upgrade-list" class="upgrade-list"></div>
+      </section>
+
+      <!-- 활동 로그 -->
+      <section class="section log-section">
+        <h2>📜 대장간 일지</h2>
+        <div id="game-log" class="game-log"></div>
+      </section>
+
+      <!-- 세이브/로드 -->
+      <section class="section save-section">
+        <button id="btn-save" class="btn btn-secondary">💾 저장</button>
+        <button id="btn-reset" class="btn btn-danger">🗑️ 초기화</button>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
