@@ -20,4 +20,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./
           keep_files: false
-          exclude_assets: '.github,.git,.gitignore'
+          exclude_assets: '.github,.gitignore'
