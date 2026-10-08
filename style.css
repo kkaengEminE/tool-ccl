@@ -1,0 +1,520 @@
+/* === 키클롭스의 대장간 — Forge Theme === */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0d0d1a;
+  --bg-card: rgba(255, 107, 53, 0.06);
+  --bg-card-hover: rgba(255, 107, 53, 0.12);
+  --fire-primary: #ff6b35;
+  --fire-secondary: #f7931e;
+  --fire-glow: rgba(255, 107, 53, 0.4);
+  --ember: #ff4444;
+  --gold: #ffd700;
+  --text-primary: #f0e6d3;
+  --text-secondary: #a89880;
+  --text-dim: #6b5e50;
+  --border: rgba(255, 107, 53, 0.2);
+  --border-active: rgba(255, 107, 53, 0.5);
+  --success: #4caf50;
+  --danger: #e74c3c;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #1a0f2e 50%, #0d1a2e 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 12px 40px;
+}
+
+/* --- Header --- */
+header {
+  text-align: center;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: var(--fire-primary);
+  text-shadow: 0 0 20px var(--fire-glow);
+  margin-bottom: 8px;
+}
+
+.header-info {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.header-info span {
+  background: var(--bg-card);
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* --- Sections --- */
+.section {
+  margin-bottom: 16px;
+}
+
+.section h2 {
+  font-size: 1rem;
+  color: var(--fire-secondary);
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section h2 small {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-weight: normal;
+}
+
+/* --- Resource Grid --- */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.resource-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.resource-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-active);
+  transform: translateY(-1px);
+}
+
+.resource-card:active,
+.resource-card.clicked {
+  transform: scale(0.95);
+  border-color: var(--fire-primary);
+  box-shadow: 0 0 12px var(--fire-glow);
+}
+
+.resource-emoji {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.resource-count {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+.resource-name {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* --- Active Order / Forge --- */
+.active-order {
+  margin-bottom: 10px;
+}
+
+.empty-msg {
+  color: var(--text-dim);
+  font-style: italic;
+  text-align: center;
+  padding: 16px;
+}
+
+.order-detail {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.order-client {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.order-product {
+  background: rgba(255, 107, 53, 0.15);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.order-dream {
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.order-cost {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.cost-item {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin: 2px;
+  font-size: 0.8rem;
+}
+
+.cost-ok {
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.cost-lack {
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  color: var(--ember);
+}
+
+.order-reward {
+  font-size: 0.8rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.order-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* --- Forge Progress --- */
+.forge-progress {
+  background: var(--bg-card);
+  border: 1px solid var(--fire-primary);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.forge-label {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--fire-secondary);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ember), var(--fire-primary), var(--fire-secondary));
+  border-radius: 10px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px var(--fire-glow);
+}
+
+.forge-percent {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* --- Forge Result --- */
+.forge-result {
+  margin-top: 10px;
+}
+
+.result-card {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 215, 0, 0.1));
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  animation: resultAppear 0.4s ease;
+}
+
+@keyframes resultAppear {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.result-emoji {
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.result-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.result-quality {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.result-client {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.result-reward {
+  font-size: 1rem;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+/* --- Order Board --- */
+.order-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.board-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.board-client {
+  font-weight: bold;
+  font-size: 0.9rem;
+  min-width: 100px;
+}
+
+.board-dream {
+  flex: 1;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  min-width: 150px;
+}
+
+.board-product {
+  font-size: 0.8rem;
+  background: rgba(255, 107, 53, 0.1);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.board-reward {
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+.board-card .btn {
+  margin-left: auto;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+
+/* --- Upgrades --- */
+.upgrade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upgrade-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.upgrade-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.upgrade-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* --- Game Log --- */
+.game-log {
+  max-height: 180px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.log-line {
+  font-size: 0.8rem;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+}
+
+.log-line:first-child {
+  color: var(--text-primary);
+}
+
+.game-log::-webkit-scrollbar {
+  width: 4px;
+}
+
+.game-log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.game-log::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--fire-primary), var(--fire-secondary));
+  color: #fff;
+  box-shadow: 0 2px 8px var(--fire-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--fire-glow);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-active);
+  background: var(--bg-card-hover);
+}
+
+.btn-upgrade {
+  width: 100%;
+  background: rgba(76, 175, 80, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.btn-upgrade:hover:not(:disabled) {
+  background: rgba(76, 175, 80, 0.25);
+}
+
+.btn-danger {
+  background: rgba(231, 76, 60, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(231, 76, 60, 0.25);
+}
+
+/* --- Save Section --- */
+.save-section {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* --- Utility --- */
+.hidden {
+  display: none !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 400px) {
+  .resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-info {
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .board-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .board-card .btn {
+    margin-left: 0;
+    width: 100%;
+  }
+}
